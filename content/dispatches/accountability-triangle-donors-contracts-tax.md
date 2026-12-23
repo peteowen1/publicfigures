@@ -63,7 +63,7 @@ Out of those **28** matched contractors, **five (17.9%)** — reporting **A$3.74
 
 ## 3. The Fourth Corner: Rising FOI Secrecy Where the Biggest Overruns Live
 
-Even if a journalist or taxpayer wants to audit *why* a major Defence or Home Affairs contract grew by A$100M–A$280M after signing, public-interest Freedom of Information access is narrowing sharply across the exact agencies signing the biggest cheques:
+Even if a journalist or taxpayer wants to audit *why* a major Defence or Home Affairs contract grew by A$100M–A$280M after signing, public-interest [Freedom of Information](/dispatches/australia-18000-federal-foi-pdfs-secrecy-audit-2026/) access is narrowing sharply across the exact agencies signing the biggest cheques:
 
 - **Department of Defence:** Accounts for **72% of all AusTender contract blowouts (A$4.32 billion)** across 19 AEC donor-contractors, while its **public-interest FOI refusal rate surged to 69.5%** in FY 2025–26 YTD (Q1–Q3).
 - **Department of Home Affairs:** Paired with major IT contractors (**Unisys**, **NTT**) while maintaining high public-interest FOI refusal and late-decision rates.

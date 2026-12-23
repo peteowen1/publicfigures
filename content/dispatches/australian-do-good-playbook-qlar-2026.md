@@ -51,7 +51,7 @@ Here are the **10 highest-leverage, evidence-backed ways Australia can improve h
 - **The Lever:** Modernising smelter filtration and childhood blood-lead screening protects irreversible infant brain development over a 75-year lifespan.
 
 #### 6. Universal Cashless Pre-Commitment & Bet Limits on Poker Machines (`A$3.15B/yr` in VIC Alone)
-- **The Data:** Victorians lost **A$3.145B** (`A$8.62M/day`) across 483 pubs and clubs in FY24–25 ([Dispatch 13](/dispatches/victoria-pokies-losses-venues/)). Losses hit disadvantaged councils **2.2–3.0× harder** (`Brimbank A$904/res` vs `Bayside A$124`) and correlate at **`ρ = +0.53` with DSS Rent Assistance** ([Dispatch 20](/dispatches/dss-welfare-rent-assistance-pokies-sep2026/)).
+- **The Data:** Victorians lost **A$3.145B** (`A$8.62M/day`) across 483 pubs and clubs in FY24–25 ([Dispatch 13](/dispatches/victoria-pokies-losses-venues/)). Losses hit disadvantaged councils **2.2–3.0× harder** (`Brimbank A$904/res` vs `Bayside A$124`) and correlate at **`ρ = +0.53` with DSS [Rent Assistance](/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/)** ([Dispatch 20](/dispatches/dss-welfare-rent-assistance-pokies-sep2026/)).
 - **The Lever:** Mandatory cashless cards with low default loss limits and slower spin speeds cost almost nothing to enforce while stopping billions in regressive financial distress, family conflict, and housing loss.
 
 #### 7. Fix the NDIS Inverse Care Law in Remote & Disadvantaged Thin Markets

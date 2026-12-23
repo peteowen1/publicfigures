@@ -31,9 +31,9 @@ Australia is experiencing **two distinct geographic squeezes** operating at the 
 
 ## 1. Squeeze One: Regional “Double Access Deserts” (Low GP Bulk Billing + Thin NDIS Markets)
 
-Across all 409 joined councils, GP bulk billing actually correlates slightly *negatively* with NDIS plan utilisation (**Spearman ρ = −0.237**). Why? Because wealthy inner-city suburbs (Subiaco, North Sydney, Boroondara) have low GP bulk billing (`47%–68%`) yet dense allied-health markets (`78%–79%` NDIS utilisation), while remote outback councils often have high bulk-billing clinics (`90%+`) alongside severe NDIS provider shortages (`53%–65%`).
+Across all 409 joined councils, GP bulk billing actually correlates slightly *negatively* with NDIS plan utilisation (**Spearman ρ = −0.237**). Why? Because wealthy inner-city suburbs (Subiaco, North Sydney, Boroondara) have low GP bulk billing (`47%–68%`) yet dense allied-health markets (`78%–79%` NDIS utilisation), while remote outback councils often have high [bulk-billing](/dispatches/medicare-bulk-billing-one-year/) clinics (`90%+`) alongside severe NDIS provider shortages (`53%–65%`).
 
-Right in the worst quadrant sit **10 Regional Double Access Deserts** (`6,686` NDIS participants) where residents face **BOTH** low GP bulk billing (`<75%`) **AND** thin-market NDIS under-utilisation (`≤71%`):
+Right in the worst quadrant sit **10 Regional Double Access Deserts** (`6,686` [NDIS participants](/dispatches/ndis-plan-budgets-thin-markets/)) where residents face **BOTH** low GP bulk billing (`<75%`) **AND** thin-market NDIS under-utilisation (`≤71%`):
 
 {{chart:squeeze-double-deserts}}
 

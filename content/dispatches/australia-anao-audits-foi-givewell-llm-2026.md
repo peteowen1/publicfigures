@@ -37,7 +37,7 @@ Across the **50 most recent ANAO performance audits** published through December
 
 ### 2. What Australians Actually File 12,320 Federal FOIs About
 
-Semantically clustering **12,320 real federal FOI disclosure-log entries** reveals where public scrutiny concentrates:
+Semantically clustering **12,320 real [federal FOI](/dispatches/australia-18000-federal-foi-pdfs-secrecy-audit-2026/) disclosure-log entries** reveals where public scrutiny concentrates:
 
 | Semantic FOI Theme (12,320 Federal Requests) | Requests | Share | Documents Released | Top Agencies |
 |---|---:|---:|---:|---|

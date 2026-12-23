@@ -27,7 +27,7 @@ kpi4_sub: "Annual PM2.5 + 757 kg Lead within 10 km of Muswellbrook schools (ICSE
 
 In [Dispatch 02](/dispatches/hospitals-pollution-corridors/), we showed that 68 Australian public hospitals sit within 15 km of a Top-300 industrial polluter. Children are even more physiologically vulnerable to fine particulate matter (PM2.5), sulphur dioxide (SO₂), lead, and benzene than adults — their lungs are still developing, they breathe more air per kilogram of body weight, and they spend five days a week playing outdoors on school grounds.
 
-Using the official **NSW Department of Education Public Schools Master Dataset** (`2,210` public schools with exact coordinates, FTE enrolments, and ACARA **ICSEA** socio-educational advantage scores) spatially joined against the **Top-300 National Pollutant Inventory (NPI 2024/25)** emitters, we measured every NSW public school's distance to Australia's heaviest industrial air-pollution point sources.
+Using the official **NSW Department of Education Public Schools Master Dataset** (`2,210` public schools with exact coordinates, FTE enrolments, and ACARA **ICSEA** socio-educational advantage scores) spatially joined against the **Top-300 [National Pollutant Inventory](/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/) (NPI 2024/25)** emitters, we measured every NSW public school's distance to Australia's heaviest industrial air-pollution point sources.
 
 The result is striking: **127 NSW public schools educating 42,564 students** sit within **10 km** of a Top-300 industrial polluter — including **31 schools (9,379 students) within 5 km**, and **230 schools (80,878 students) within 15 km**.
 

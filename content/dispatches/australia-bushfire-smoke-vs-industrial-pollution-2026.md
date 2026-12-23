@@ -24,7 +24,7 @@ To measure Australia’s true multi-year bushfire burden — and compare it hone
 
 ### 1. Episodic Catastrophe vs Silent Chronic Killer (11.8× Gap)
 
-Placing 11 years of satellite-modelled bushfire smoke directly alongside our calibrated **National Pollutant Inventory (NPI) industrial coal & smelter PM2.5 mortality model** (`920 deaths/yr`, [Dispatch 01](/dispatches/industrial-pollution-deaths/)) flips conventional intuition on its head:
+Placing 11 years of satellite-modelled bushfire smoke directly alongside our calibrated **[National Pollutant Inventory](/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/) (NPI) industrial coal & smelter PM2.5 mortality model** (`920 deaths/yr`, [Dispatch 01](/dispatches/industrial-pollution-deaths/)) flips conventional intuition on its head:
 
 - **Black Summer Peak (`2019–20`):** `283` modelled smoke deaths in late `2019` + `134` in early `2020` = **`417` total deaths** — a severe acute shock.
 - **Normal Fire Years (`2015–18` & `2021–25`):** Outside Black Summer, Australian bushfire smoke averages **`48.5 deaths/yr`** (ranging from `29` in `2025` to `71` in `2016`). Even in `2023` — when massive northern savanna fires burned **`787,400 km²`** (more area than Black Summer!) — low northern population density kept national smoke mortality at **`56` deaths**.

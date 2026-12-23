@@ -27,7 +27,7 @@ kpi4_sub: "Gov schools (62.6% of kids) teach 79.2% of Bottom-SEA & 80.6% of Indi
 
 In [Dispatch 08](/dispatches/nsw-schools-industrial-pollution/), we joined NSW’s 2,210 public schools against industrial smokestacks and found a 4.5× socio-economic exposure gap. Now we have scaled the audit across **every single school in Australia** using **ACARA’s official 2026 School Profile and School Location registers** — **9,784 Government, Catholic, and Independent schools educating 4,211,815 students** across all eight states and territories.
 
-Joining every school’s exact coordinates against the **2024/25 National Pollutant Inventory (NPI) Top-300 industrial emitters** reveals that **Australia’s national environmental injustice gap is even steeper than NSW’s**.
+Joining every school’s exact coordinates against the **2024/25 [National Pollutant Inventory](/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/) (NPI) Top-300 industrial emitters** reveals that **Australia’s national environmental injustice gap is even steeper than NSW’s**.
 
 ## 1. A 5.6× National Environmental Injustice Ratio
 

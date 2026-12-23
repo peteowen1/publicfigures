@@ -24,7 +24,7 @@ When Australians want to check a major corporation's public footprint, they have
 
 Today we put all **seven official registers into one searchable tool**: **[Follow the Dollar — Corporate Power Dossier](/companies/)**, allowing anyone to look up and compare Australia's most connected corporations side-by-side by exact 11-digit ABN and canonical legal name.
 
-> **The headline finding:** Across **4,267 large corporations** in ATO FY 2024–25 (`A$3.33 trillion` total income · `A$87.1 billion` tax payable), **1,140 companies (`26.7%`) with A$626.8 billion in combined income paid A$0 corporate income tax**. Within that zero-tax group alone, **97 companies emitted 93.2 million tonnes of Scope 1 CO₂-e**, **103 are politically active** (donating **A$8.49M** to federal parties, hiring lobbyists, or meeting Cabinet Ministers), and **26 received A$1.04 billion in GrantConnect federal grants plus A$4.71 billion in AusTender amended contracts**.
+> **The headline finding:** Across **4,267 large corporations** in ATO FY 2024–25 (`A$3.33 trillion` total income · `A$87.1 billion` tax payable), **1,140 companies (`26.7%`) with A$626.8 billion in combined income paid A$0 corporate income tax**. Within that zero-tax group alone, **97 companies emitted 93.2 million tonnes of Scope 1 CO₂-e**, **103 are politically active** (donating **A$8.49M** to federal parties, hiring lobbyists, or meeting Cabinet Ministers), and **26 received A$1.04 billion in GrantConnect [federal grants](/dispatches/australia-federal-grants-marginal-electorates-2026/) plus A$4.71 billion in AusTender amended contracts**.
 
 {{chart:companies-zero-tax-power}}
 
