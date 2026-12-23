@@ -25,7 +25,7 @@ kpi4_v: "QRC 38 · Santos 16"
 kpi4_sub: "Pharmacy Guild 19 (A$1.11M) · Sportsbet 13 across 12 ministers"
 ---
 
-Queensland is one of only two Australian states that publishes routine monthly diaries of who Cabinet ministers meet. In theory, that makes the Crisafulli LNP Government more transparent than Victoria, Western Australia, South Australia, or the Federal Cabinet (which publishes no ministerial diaries at all).
+Queensland is one of only two Australian states that publishes routine monthly diaries of who Cabinet ministers meet. In theory, that makes the Crisafulli LNP Government more transparent than Victoria, Western Australia, South Australia, or the Federal Cabinet (which publishes no [ministerial diaries](/dispatches/australia-lobbyists-influence-graph-donors-diaries-2026/) at all).
 
 In practice, when we downloaded and parsed **all `617` official monthly diary PDFs across `28` Queensland Ministers and Assistant Ministers (January 2025 – October 2026 — `36,535` total logged rows, `16,014` external stakeholder meetings)** and ran the exact same **open-weights GPU classification and AEC donor verification pipeline (`Qwen2.5-14B-Instruct` + `BAAI/bge-small`)** used on our [NSW Cabinet Diaries audit](/dispatches/nsw-ministerial-diaries-donors-2026/), two stark findings jumped off the page.
 

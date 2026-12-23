@@ -43,7 +43,7 @@ Crucially, this gap is **not** just a beach-versus-inland artefact. After statis
 
 {{chart:heat-double-jeopardy}}
 
-Cross-joining each suburb’s satellite thermal profile directly against **AIHW MyHospitals** nearest public emergency-department throughput exposes **134 Double-Jeopardy suburbs** housing **2.17 million Australians** where **high urban heat excess**, **SEIFA Deciles 1–4 disadvantage**, and **strained public EDs (`≤55%` seen within 4 hours)** stack on top of each other:
+Cross-joining each suburb’s satellite thermal profile directly against **AIHW MyHospitals** nearest public emergency-department throughput exposes **134 Double-Jeopardy suburbs** housing **2.17 million Australians** where **high [urban heat](/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/) excess**, **SEIFA Deciles 1–4 disadvantage**, and **strained public EDs (`≤55%` seen within 4 hours)** stack on top of each other:
 
 - **Gawler – South (Adelaide, D3, 23,828 people):** `46.57°C` summer LST (`+13.13°C` UHI), just `8.3%` canopy, served by Gawler Health Service (`55%` ED ≤4h). Our spatial ConvNet estimates **+15pp canopy cuts −3.28°C** and **high-albedo cool roofs cut −3.24°C** here.
 - **Edensor Park (Western Sydney, D1, 10,194 people):** `45.98°C` summer LST (`+11.12°C` UHI), `47.4%` canopy, served by **Fairfield Hospital (`47%` ED ≤4h, `13.5h` P90 stay)**.

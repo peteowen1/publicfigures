@@ -27,7 +27,7 @@ kpi4_sub: "2.66M Age Pension (+2.1%) + 856k DSP (+3.2%) · 339k Single Parents"
 
 On **9 December 2026**, the Department of Social Services (DSS) released its quarterly payment recipient demographics through **September 2026** across every Australian Local Government Area and Federal Electorate. Together, these registers form Australia’s closest real-time census of household financial vulnerability.
 
-Nationally, **1,443,705 Australians** now rely on **Commonwealth Rent Assistance (CRA)** (**+3.2% YoY**), **925,760** receive **JobSeeker** (**+4.2% YoY**), **856,480** receive the **Disability Support Pension (DSP, +3.2% YoY)**, **2,655,035** receive the **Age Pension (+2.1% YoY)**, and **338,945** receive **Parenting Payment Single**.
+Nationally, **1,443,705 Australians** now rely on **Commonwealth [Rent Assistance](/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/) (CRA)** (**+3.2% YoY**), **925,760** receive **JobSeeker** (**+4.2% YoY**), **856,480** receive the **Disability Support Pension (DSP, +3.2% YoY)**, **2,655,035** receive the **Age Pension (+2.1% YoY)**, and **338,945** receive **Parenting Payment Single**.
 
 When you normalize these counts by ABS Usual Resident Population and cross-join them against **Victorian pokies losses**, **public hospitals**, and **federal MP expenses**, the map of Australian financial distress comes into razor-sharp focus.
 

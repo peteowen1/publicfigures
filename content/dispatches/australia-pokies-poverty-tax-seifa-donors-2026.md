@@ -28,7 +28,7 @@ To measure exactly where Australia's poker-machine money is extracted — and wh
 2. **QLD Office of Liquor & Gaming Regulation (`Dec 2025 – Nov 2026`):** Latest 12 months of official monthly LGA metered win and operational machines.
 3. **Victorian Gambling & Casino Control Commission (`FY2023–24`):** Latest full-year static LGA expenditure, machine density, and adult population release.
 4. **ABS SEIFA 2021 (`Table 2`, IRSD):** Official council-level socio-economic disadvantage scores and national deciles (`1 = Most Disadvantaged`, `10 = Least Disadvantaged`).
-5. **AEC Transparency Register & NSW/QLD Cabinet Ministerial Diaries (`2025–2026`):** Verified party receipts and direct meetings with state ministers.
+5. **AEC Transparency Register & NSW/QLD Cabinet [Ministerial Diaries](/dispatches/australia-lobbyists-influence-graph-donors-diaries-2026/) (`2025–2026`):** Verified party receipts and direct meetings with state ministers.
 
 > **The headline finding:** Across **`241` East Coast LGAs** and **`153,791` poker machines**, residents lost **`A$16.68 billion` in a single year** (**`A$9.66B` in NSW**, **`A$3.99B` in QLD**, and **`A$3.03B` in VIC**). Adults in Australia's most disadvantaged councils (**ABS SEIFA Deciles 1–2**) lose **`A$2,217` per adult per year** — **`3.06×` more than adults in Australia's wealthiest Decile 10 councils (`A$725`/adult)** — driven by **`3.2×` denser machine concentration** (`23.3` vs `7.3` machines per 1,000 adults). Just three Western Sydney Decile 1–2 councils (**Fairfield, Canterbury-Bankstown, and Cumberland**) lost **`A$2.10 billion` in one year (`21.8%` of all NSW pokies losses)**.
 

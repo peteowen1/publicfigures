@@ -35,7 +35,7 @@ Instead, satellite flood exposure (`ρ = +0.099`) is **sharply bimodal**:
 
 {{chart:flood-combined-cliff}}
 
-Once you combine **Satellite Floodplain Risk**, **11-Year Bushfire WUI Risk**, and **Metropolitan Urban Heat Excess** into a single **Combined Climate Uninsurability Index (`0–100`)**, **255 Australian suburbs housing 3.48 million people** cross the high-risk cliff (`score ≥ 45`):
+Once you combine **Satellite Floodplain Risk**, **11-Year Bushfire WUI Risk**, and **Metropolitan [Urban Heat](/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/) Excess** into a single **Combined Climate Uninsurability Index (`0–100`)**, **255 Australian suburbs housing 3.48 million people** cross the high-risk cliff (`score ≥ 45`):
 
 - **Decile 1 Stands Alone at the Top:** The most disadvantaged tenth of Australians (**SEIFA Decile 1**) averages a **31.7 combined climate hazard score** — **`+44%` higher than Decile 10 (`22.0`)** and well above every other decile (`19.4–24.0`).
 - **43.6% of the Combined Cliff Is Disadvantaged:** **1.52 million residents (`1,517,828`)** in the high-risk combined climate cliff live in **SEIFA Deciles 1–3**.
