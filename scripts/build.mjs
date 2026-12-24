@@ -8,7 +8,7 @@ const DIST = path.join(ROOT, 'dist');
 const DRAFTS_DIR = path.join(ROOT, 'content', 'drafts');
 const DISPATCHES_DIR = path.join(ROOT, 'content', 'dispatches');
 const SITE_URL = (process.env.PUBLICFIGURES_SITE_URL || process.env.OPENRECORD_SITE_URL || 'https://publicfigures.com.au').replace(/\/+$/, '');
-const ASSET_V = '79';
+const ASSET_V = '80';
 
 const INCLUDE_DRAFTS =
   process.argv.includes('--drafts') ||
@@ -207,6 +207,126 @@ function escHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+function renderJsonLd(obj) {
+  if (!obj) return '';
+  const raw = JSON.stringify(obj).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${raw}</script>`;
+}
+
+function buildFaqSchema(items) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.aText || item.aHtml.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
+      },
+    })),
+  };
+}
+
+function renderFaqSection({ heading, subtitle, items }) {
+  const rows = items
+    .map(
+      (item, idx) => `          <details class="pf-faq-item"${idx === 0 ? ' open' : ''}>
+            <summary>${escHtml(item.q)}</summary>
+            <p>${item.aHtml}</p>
+          </details>`
+    )
+    .join('\n');
+  return `
+      <section class="pf-faq" aria-label="${escHtml(heading)}">
+        <div class="pf-faq-head">
+          <h2>${escHtml(heading)}</h2>
+          <span>${escHtml(subtitle)}</span>
+        </div>
+        <div class="pf-faq-list">
+${rows}
+        </div>
+      </section>`;
+}
+
+const HOME_FAQS = [
+  {
+    q: 'What is Public Figures?',
+    aHtml: 'Public Figures (<a href="https://publicfigures.com.au/">publicfigures.com.au</a>) is an independent Australian civic data project tracking 69 automated public-record feeds across <a href="/foi/">Freedom of Information</a>, <a href="/housing/">housing approvals</a>, <a href="/health/">public hospitals</a>, <a href="/cost/">cost of living</a>, <a href="/environment/">industrial pollution</a>, <a href="/spend/">federal spending &amp; donors</a>, and <a href="/impact/">global cost-effectiveness (QLAR)</a>.',
+  },
+  {
+    q: 'Where does Public Figures source its Australian data?',
+    aHtml: 'Every table and chart is rebuilt automatically from primary government releases and open APIs, including the ABS, AIHW MyHospitals, OAIC, ANAO, ATO Corporate Tax Transparency, AEC political donations, AusTender, GrantConnect, Consumer Data Right (CDR) banking and energy APIs, DCCEEW National Pollutant Inventory, and NSW Planning Portal. See <a href="/about/">About &amp; Methodology</a> for full provenance.',
+  },
+  {
+    q: 'Can I look up my local council or federal electorate?',
+    aHtml: 'Yes. Use <a href="/local/">My Local Council (519 LGAs)</a> for a 12-register report card covering hospital ED waits, GP bulk billing, NDIS, rent assistance, road trauma, and pollution, or <a href="/electorates/">My Federal Seat (150 electorates)</a> to compare 2025 margins, GrantConnect grants, MP expenses, and NASA Landsat urban heat.',
+  },
+  {
+    q: 'Can I download the underlying datasets or reuse the feeds?',
+    aHtml: 'Yes. Every desk exposes downloadable CSVs and public JSON feeds listed in our machine-readable <a href="/feeds.json">feeds.json</a> catalog and <a href="/llms.txt">llms.txt</a> index, with zero ads, zero paywalls, and zero affiliate links.',
+  },
+];
+
+const HOUSING_FAQS = [
+  {
+    q: 'Is Australia on track for the 1.2 million National Housing Accord target?',
+    aHtml: 'You can track the live rolling 12-month ABS dwelling approvals count against the 20,000-home monthly Accord pace (240,000/yr since July 2024) in Tab 1 above, alongside <a href="/dispatches/asic-construction-insolvencies-housing/">15,484 ASIC construction insolvencies</a> and our <a href="/dispatches/australia-migration-population-reshuffle-2026/">June 2026 migration and population reshuffle audit</a>.',
+  },
+  {
+    q: 'Which NSW councils take longest to approve development applications?',
+    aHtml: 'Tab 3 ranks all 128 NSW councils on median DA determination days and pending application backlogs directly from the NSW Planning Portal OnlineDA API. We also audit <a href="/dispatches/nsw-planning-panels-lec-appeals-2026/">2,577 NSW Planning Panel decisions and LEC appeals</a>, <a href="/dispatches/nsw-ghost-housing-approvals-satellite-audit-2026/">327 approved apartment DAs checked from space</a>, and <a href="/crosslinks/#crunch">how NSW housing growth lines up against crowded emergency departments</a>.',
+  },
+  {
+    q: 'Where can I check signed rents and landlord bond disputes in NSW and Victoria?',
+    aHtml: 'Tab 2 tracks real lodged residential leases and landlord bond claims by postcode (rather than asking-rent ads). Read the full postcode breakdown in <a href="/dispatches/nsw-rent-surge-bond-claims/">The Bond Divide: NSW Rents &amp; Bond Claims</a> or inspect your council on <a href="/local/">My Local Council</a>.',
+  },
+];
+
+const HEALTH_FAQS = [
+  {
+    q: 'How can I check emergency department and elective surgery wait times at my local public hospital?',
+    aHtml: 'Search any of Australia\'s 663 public hospitals in Tab 1 above for AIHW MyHospitals 4-hour ED throughput, 90th-percentile wait times, Category 1-3 elective surgery delays, and Golden Staph rates. You can also check how housing pipelines collide with crowded EDs in <a href="/dispatches/nsw-housing-hospital-crunch/">NSW Housing Boom x Broken EDs</a> or see the nearest hospital for your council in <a href="/local/">My Local Council</a>.',
+  },
+  {
+    q: 'How much did the November 2025 universal GP bulk-billing reform change bulk billing?',
+    aHtml: 'Tab 3 maps monthly GP bulk-billing rates across 506 councils using AIHW and Medicare data. Read our one-year audit in <a href="/dispatches/medicare-bulk-billing-one-year/">One Year of Universal GP Bulk Billing</a>, covering the +9M extra bulk-billed visits, +A$1.41B incentive spend, and the remaining 49-percentage-point council gap.',
+  },
+  {
+    q: 'Where can I compare NDIS budgets, PBS drug spending, private health gaps, and aged care?',
+    aHtml: 'Use Tabs 4 to 7 above to explore <a href="/dispatches/ndis-plan-budgets-thin-markets/">the A$68.9B NDIS ledger (792,304 participants)</a>, <a href="/dispatches/pbs-drug-spending-qlar-fy26/">Australia\'s A$14.17B PBS drug bill</a>, <a href="/dispatches/australia-private-health-insurance-gaps-apra-2026/">A$35B in private health insurance and A$1.74B out-of-pocket medical gaps</a>, and <a href="/dispatches/australia-aged-care-homes-pollution-bans-2026/">2,596 Australian aged care homes cross-linked to polluters and worker bans</a>.',
+  },
+];
+
+const COST_FAQS = [
+  {
+    q: 'How does Public Figures compare Australian mortgages, savings accounts, and energy plans without ads?',
+    aHtml: 'Tabs 1 to 3 pull directly from Australia\'s open Consumer Data Right (CDR) Banking and Energy APIs plus live AEMO NEMWEB wholesale prices, with zero affiliate commissions or sponsored rankings. Compare variable mortgage loyalty spreads, savings bonus cliffs across 150 accounts, and retail electricity standing-offer gaps in one place.',
+  },
+  {
+    q: 'What is the Australian childcare hourly fee cap trap?',
+    aHtml: 'Tab 8 tracks Department of Education Child Care Subsidy data across 318 SA3 regions: 38.2% of centre-based day-care services (and 83.4% in the ACT) charge above the federal hourly fee cap, leaving families paying 100% of every dollar over the cap out of pocket. See <a href="/dispatches/australia-childcare-fees-cap-trap-2026/">A$15.54B Childcare Cap Trap</a>.',
+  },
+  {
+    q: 'How do default Australian MySuper funds perform against a simple index?',
+    aHtml: 'Tab 7 benchmarks all 50 APRA MySuper funds on annual fees and net returns. Our August 2026 audit found 80% of default funds trailed a simple low-cost index benchmark while charging A$11.16B/yr in fees - read <a href="/dispatches/australia-mysuper-fees-performance-apra-2026/">A$1.33T Default Super</a>, plus our audits of <a href="/dispatches/australia-solar-battery-rebate-divide-2026/">home battery rebates</a>, <a href="/dispatches/victoria-pokies-losses-venues/">Victoria\'s A$3.15B pokies map</a>, and <a href="/dispatches/dss-welfare-rent-assistance-pokies-sep2026/">DSS Rent Assistance</a>.',
+  },
+];
+
+const ENV_FAQS = [
+  {
+    q: 'How many premature deaths per year are linked to Australian industrial air pollution?',
+    aHtml: 'Our spatial-exposure model joining DCCEEW National Pollutant Inventory emissions across 2,514 facilities with ABS 2024 SA2 populations estimates roughly 920 premature deaths per year from industrial PM2.5 and precursor emissions. Explore the live plume map in Tab 1 and read <a href="/dispatches/industrial-pollution-deaths/">Australia\'s Hidden Industrial Death Toll</a> and our <a href="/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/">8-Year Coal Mortality Audit (2018-2025)</a>.',
+  },
+  {
+    q: 'How can I check PM2.5, lead, mercury, and toxic emissions in my postcode?',
+    aHtml: 'Use Tab 2 (By Postcode) or Tab 3 (Top 300 Facilities) above to search PM2.5, SO2, NOx, lead, mercury, arsenic, and benzene near your suburb, or see exposed schools and hospitals in <a href="/dispatches/australia-schools-pollution-segregation-2026/">245,612 Australian Schoolchildren Near Polluters</a> and <a href="/dispatches/hospitals-pollution-corridors/">68 Public Hospitals Near Polluters</a>.',
+  },
+  {
+    q: 'Which Australian suburbs and federal electorates face the worst urban heat and low tree canopy?',
+    aHtml: 'Tab 6 and Tab 11 map 30m NASA Landsat 8/9 summer surface temperatures and urban tree canopy across 1,128 SA2 suburbs and all 150 federal seats cross-linked to DSS Rent Assistance. Read <a href="/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/">All 150 Seats Heat Atlas</a> or look up your MP in <a href="/electorates/">My Federal Seat</a>.',
+  },
+];
+
 function writeOut(relPath, content) {
   const full = path.join(DIST, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -283,7 +403,7 @@ function resolveOgImage(canonicalPath, navKey) {
   return byNav[navKey] || '/assets/og/og-home.jpg';
 }
 
-function renderPage({ title, description, canonicalPath, navKey, body, script = null, noindex = false, extraHead = '', extraBodyEnd = '', ogImage = null }) {
+function renderPage({ title, description, canonicalPath, navKey, body, script = null, noindex = false, extraHead = '', extraBodyEnd = '', ogImage = null, jsonLd = null }) {
   const fullTitle = canonicalPath === '/' ? 'Public Figures — The numbers behind Australian public life.' : `${title} — Public Figures`;
   const ogImgPath = ogImage || resolveOgImage(canonicalPath, navKey);
   const ogImgUrl = `${SITE_URL}${ogImgPath}`;
@@ -344,6 +464,7 @@ function renderPage({ title, description, canonicalPath, navKey, body, script = 
   <link rel="stylesheet" href="/styles/fonts.css">
   <link rel="stylesheet" href="/styles/almanac.css?v=${ASSET_V}">
   ${extraHead}
+  ${renderJsonLd(jsonLd)}
   <script>
     (function () {
       try {
@@ -818,6 +939,8 @@ const HOME_BODY = `
           <a class="ql-wip-btn" href="/impact/">Open the Impact Ledger &rarr;</a>
         </div>
       </section>
+
+      ${renderFaqSection({ heading: 'Common Questions About Public Figures', subtitle: 'Open Australian public records & methodology', items: HOME_FAQS })}
 
       <section class="wip-utility" aria-label="Editorial independence and open data provenance">
         <svg class="wip-utility-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1428,6 +1551,7 @@ const HOUSING_BODY = `
           </table>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Housing Desk Answers', subtitle: 'ABS Accord · 128 NSW Councils · Signed Rents', items: HOUSING_FAQS })}
     </div>
 `;
 
@@ -2444,6 +2568,7 @@ const HEALTH_BODY = `
           </table>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Health Desk Answers', subtitle: 'AIHW MyHospitals · Medicare · NDIS · PBS · Aged Care', items: HEALTH_FAQS })}
     </div>
 `;
 
@@ -2825,6 +2950,7 @@ const COST_BODY = `
           </table>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Cost of Living Desk Answers', subtitle: 'Ad-free CDR Banking & Energy · Childcare · MySuper', items: COST_FAQS })}
     </div>
 `;
 
@@ -3392,6 +3518,7 @@ const ENV_BODY = `
           </table>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Environment Desk Answers', subtitle: 'DCCEEW NPI · ABS 2024 · NASA Landsat Urban Heat', items: ENV_FAQS })}
     </div>
 `;
 
@@ -7378,6 +7505,25 @@ function buildDispatches() {
     const needsMap = /\{\{map:[a-z0-9-]+\}\}/.test(d.body);
     const needsCalc = /\{\{calc:[a-z0-9-]+\}\}/.test(d.body);
     const needsLiveChart = /\{\{chart:(nsw-crunch-scatter|aus-aid-simulator)\}\}/.test(d.body);
+    const canonicalUrl = `${SITE_URL}/dispatches/${d.slug}/`;
+    const articleOg = `${SITE_URL}${resolveOgImage(`/dispatches/${d.slug}/`, 'dispatches')}`;
+    const dispatchJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: m.title,
+      description: m.subtitle || m.title,
+      url: canonicalUrl,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      image: [articleOg],
+      author: { '@type': 'Person', name: 'Pete Owen', url: 'https://peteowen.dev/' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Public Figures',
+        url: `${SITE_URL}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/brand/icon-light-mark.png` },
+      },
+      ...(m.date ? { datePublished: m.date } : {}),
+    };
     writeOut(
       `dispatches/${d.slug}/index.html`,
       renderPage({
@@ -7391,6 +7537,7 @@ function buildDispatches() {
         extraBodyEnd:
           (needsMap ? '<script src="/vendor/leaflet/leaflet.js?v=1"></script>' : '') +
           (needsCalc ? `<script type="module" src="/js/impact-calc.js?v=${ASSET_V}"></script>` : ''),
+        jsonLd: dispatchJsonLd,
       })
     );
   }
@@ -9685,8 +9832,57 @@ const PAGES = [
   },
 ];
 
+const PAGE_FAQ_MAP = {
+  '/': HOME_FAQS,
+  '/housing/': HOUSING_FAQS,
+  '/health/': HEALTH_FAQS,
+  '/cost/': COST_FAQS,
+  '/environment/': ENV_FAQS,
+};
+
 for (const page of PAGES) {
-  writeOut(page.out, renderPage(page));
+  const pageUrl = `${SITE_URL}${page.canonicalPath}`;
+  const graph = [];
+  if (page.canonicalPath === '/') {
+    graph.push(
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'Public Figures',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/assets/brand/icon-light-mark.png`,
+        sameAs: ['https://x.com/publicfiguresau', 'https://peteowen.dev/'],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'Public Figures',
+        url: `${SITE_URL}/`,
+        description: page.description,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      }
+    );
+  } else if (page.canonicalPath !== '/about/') {
+    graph.push({
+      '@type': 'Dataset',
+      name: `${page.title} - Public Figures`,
+      description: page.description,
+      url: pageUrl,
+      creator: { '@type': 'Organization', name: 'Public Figures', url: `${SITE_URL}/` },
+      isAccessibleForFree: true,
+      spatialCoverage: 'Australia',
+      distribution: {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: `${SITE_URL}/feeds.json`,
+      },
+    });
+  }
+  if (PAGE_FAQ_MAP[page.canonicalPath]) {
+    graph.push(buildFaqSchema(PAGE_FAQ_MAP[page.canonicalPath]));
+  }
+  const jsonLd = graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null;
+  writeOut(page.out, renderPage({ ...page, jsonLd }));
 }
 
 const dispatches = buildDispatches();

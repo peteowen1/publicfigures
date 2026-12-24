@@ -2830,3 +2830,79 @@ input.ql-range[type="range"]:focus-visible { outline: 2px solid var(--accent); o
   color: var(--ink-muted);
   margin-right: 0.25rem;
 }
+
+/* Editorial FAQ / Query Fan-Out blocks */
+.pf-faq {
+  margin: 2rem 0 1.5rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+}
+.pf-faq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.pf-faq-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.pf-faq-head span {
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.pf-faq-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.pf-faq-item {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+.pf-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.pf-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.pf-faq-item summary::after {
+  content: '+';
+  font-family: var(--font-meta);
+  font-size: 0.95rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.pf-faq-item[open] summary::after {
+  content: '−';
+}
+.pf-faq-item p {
+  margin: 0;
+  padding: 0 0.9rem 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.pf-faq-item a {
+  color: var(--accent);
+  font-weight: 600;
+}
