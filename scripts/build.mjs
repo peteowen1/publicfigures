@@ -327,6 +327,36 @@ const ENV_FAQS = [
   },
 ];
 
+const SPEND_FAQS = [
+  {
+    q: 'How can I search Australian federal grants, AusTender contracts, and political donors together?',
+    aHtml: 'This desk cross-links AusTender federal contract blowouts, 147,750 GrantConnect awards (A$59.34B across 150 electorates), and six years of AEC political party donations. For a company-by-company view across 4,267 corporations (including ATO corporate tax), open <a href="/companies/">Follow the Dollar</a> or read <a href="/dispatches/australia-federal-grants-marginal-electorates-2026/">A$27.4B Without Competition</a>.',
+  },
+  {
+    q: 'Where can I look up NSW and Queensland ministerial diaries and registered lobbyists?',
+    aHtml: 'Use the Lobbyists, NSW Diaries, and QLD Diaries tabs above to search 501 registered lobbying firms, 103 triple-crown corporate clients, 6,616 NSW Cabinet meetings, and 617 QLD ministerial diary PDFs cross-linked to AEC donors. Read <a href="/dispatches/australia-lobbyists-influence-graph-donors-diaries-2026/">Australia\'s Lobbyists &amp; Influence Graph</a> and <a href="/dispatches/qld-vs-nsw-ministerial-diaries-donors-2026/">QLD vs NSW Ministerial Diaries</a>.',
+  },
+  {
+    q: 'Can I check Federal MP expenses, Centrelink call waits, and Australian university finances here?',
+    aHtml: 'Yes. Search all 280 Federal MPs, Senators, and former PMs in our <a href="/dispatches/federal-mp-expenses-ipea-fy26/">A$175.1M IPEA Expenses audit</a>, check <a href="/dispatches/services-australia-centrelink-wait-backlog-2026/">Services Australia &amp; Centrelink wait times</a>, and compare all 43 universities in <a href="/dispatches/australia-universities-international-attrition-pay-2026/">Australian Universities 2025</a>.',
+  },
+];
+
+const IMPACT_FAQS = [
+  {
+    q: 'How can I search Australian DFAT foreign aid projects and ACNC registered charities?',
+    aHtml: 'Use the DFAT Aid Projects (IATI XML) and Australian Charities (ACNC 2024) tabs above to search 989 active DFAT aid projects (A$5.03B) by country, contractor, and QLAR tier, plus 54,233 ACNC charities covering A$14.2B in donations. Read <a href="/dispatches/dfat-aid-projects-iati-audit/">Inside Australia\'s A$5.03B Foreign Aid Budget</a> and <a href="/dispatches/australia-charity-giving-acnc/">Where Australia\'s A$14.2B in Charity Donations Go</a>.',
+  },
+  {
+    q: 'What is the QLAR Impact Ledger and how does it compare Australian and global causes?',
+    aHtml: 'Quality-of-Life-Years Against Replacement (QLAR) measures preventable shortfall across premature death, illness, and material deprivation on one comparable yardstick across 75 issues (45 global, 25 Australian domestic, and 5 frontier causes). Read <a href="/dispatches/australia-aid-vs-health-qlar/">Australian Aid vs Health (QLAR)</a> and <a href="/dispatches/australian-do-good-playbook-qlar-2026/">The Australian Do-Good Playbook</a>.',
+  },
+  {
+    q: 'Where can I inspect the 5 km malaria aid map, zero-dose vaccine map, and 691 global health RCTs?',
+    aHtml: 'Scroll to the interactive maps and tabs above for our <a href="/dispatches/global-malaria-aid-5km-allocation-map-2026/">5 km African Malaria Aid Allocation Map (263 provinces)</a>, <a href="/dispatches/global-zero-dose-vaccines-allocation-map-2026/">Zero-Dose Vaccines Map (301 provinces)</a>, <a href="/dispatches/global-health-rcts-rob2-shrinkage-audit-2026/">691 Global Health RCTs RoB-2 Audit</a>, and <a href="/dispatches/rural-clinic-edge-malaria-phone-ai-conformal-2026/">offline rural-clinic malaria AI demo</a>.',
+  },
+];
+
 function writeOut(relPath, content) {
   const full = path.join(DIST, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -2213,6 +2243,7 @@ const SPEND_BODY = `
           </table>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Public Spending Desk Answers', subtitle: 'AusTender · GrantConnect · AEC Donors · Lobbyists · Diaries', items: SPEND_FAQS })}
     </div>
 `;
 
@@ -9435,6 +9466,7 @@ const IMPACT_BODY = `
           </div>
         </div>
       </section>
+      ${renderFaqSection({ heading: 'Questions This Impact & Aid Desk Answers', subtitle: 'DFAT IATI Aid · 54,233 ACNC Charities · 75 QLAR Causes · 691 RCTs', items: IMPACT_FAQS })}
     </div>
     <div class="ql-tooltip" id="qlar-tooltip" role="tooltip"></div>
 `;
@@ -9736,8 +9768,8 @@ const PAGES = [
   {
     out: 'spend/index.html',
     canonicalPath: '/spend/',
-    title: 'Public Spending',
-    description: 'AusTender federal contract cost overruns cross-linked against six years of AEC political party return receipts.',
+    title: 'Public Spending, Grants, Lobbyists & Diaries',
+    description: 'Search AusTender federal contract blowouts, A$59.3B in GrantConnect awards across 150 seats, AEC political donors, 501 registered lobbying firms, NSW & QLD Cabinet Minister diaries, Federal MP expenses, and 43 Australian universities.',
     navKey: 'spend',
     body: SPEND_BODY,
     script: 'desk-spend.js',
@@ -9783,8 +9815,8 @@ const PAGES = [
   {
     out: 'impact/index.html',
     canonicalPath: '/impact/',
-    title: 'Impact Ledger (QLAR)',
-    description: 'Interactive global and Australian cause-prioritization ledger measuring 43 welfare and health issues by Quality-of-Life-Years Against Replacement (QLAR) and quantitative INT scoring.',
+    title: 'Impact Ledger (QLAR), DFAT Aid & Australian Charities',
+    description: 'Search 989 active DFAT IATI foreign aid projects (A$5.03B), 54,233 ACNC registered Australian charities, 75 global & Australian QLAR causes, 691 global health RCTs, and the 5 km African malaria aid map.',
     navKey: 'impact',
     body: IMPACT_BODY,
     script: 'desk-impact.js',
@@ -9835,9 +9867,11 @@ const PAGES = [
 const PAGE_FAQ_MAP = {
   '/': HOME_FAQS,
   '/housing/': HOUSING_FAQS,
+  '/spend/': SPEND_FAQS,
   '/health/': HEALTH_FAQS,
   '/cost/': COST_FAQS,
   '/environment/': ENV_FAQS,
+  '/impact/': IMPACT_FAQS,
 };
 
 for (const page of PAGES) {
