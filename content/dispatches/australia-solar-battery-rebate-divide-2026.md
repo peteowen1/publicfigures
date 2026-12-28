@@ -72,7 +72,7 @@ A single outer-northwest Sydney postcode (**2765 — Riverstone / Marsden Park /
 
 ### 3. Why This Matters for Household Power Bills & Public Policy
 
-Adding **16.24 GWh** of distributed home batteries is a genuine grid and decarbonisation win: it shaves evening peak demand, cuts wholesale price spikes, and displaces coal and gas generation (lowering the ~920/yr industrial PM2.5 mortality burden documented in [Dispatch 01](/dispatches/australia-industrial-pollution-deaths/)).
+Adding **16.24 GWh** of distributed home batteries is a genuine grid and decarbonisation win: it shaves evening peak demand, cuts wholesale price spikes, and displaces coal and gas generation (lowering the ~920/yr industrial PM2.5 mortality burden documented in [Dispatch 01](/dispatches/industrial-pollution-deaths/)).
 
 **The equity trap is who pays for the remaining grid:**
 1. Homeowners with solar + a 28 kWh battery slash their grid imports by 70–90% (saving roughly **A$1,500–A$2,250/yr** on retail bills) *after* receiving an **A$8,314** average federal upfront rebate.
