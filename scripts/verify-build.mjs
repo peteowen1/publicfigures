@@ -89,7 +89,7 @@ for (const rel of expectedPages.filter((x) => x.endsWith('.html'))) {
   }
 }
 
-/* 3b. Scan EVERY built dispatch page for stray escaped dollar signs (\$) or escaped raw HTML tags */
+/* 3b. Scan EVERY built dispatch page for stray escaped dollar signs (\$), raw HTML tags, and broken internal links */
 const dispRoot = path.join(DIST, 'dispatches');
 for (const entry of fs.readdirSync(dispRoot, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
@@ -98,6 +98,12 @@ for (const entry of fs.readdirSync(dispRoot, { withFileTypes: true })) {
   const dHtml = fs.readFileSync(fp, 'utf8');
   assert.ok(!dHtml.includes('\\$'), `Dispatch ${entry.name} contains a stray escaped dollar sign (\\$)`);
   assert.ok(!/&lt;(?:div|a\s+href|strong|span)\b/i.test(dHtml), `Dispatch ${entry.name} contains escaped raw HTML tag in rendered body`);
+  const dRefs = [...dHtml.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)].map((m) => m[1]);
+  for (const ref of dRefs) {
+    const clean = ref.replace(/^\//, '');
+    const target = clean.endsWith('/') || clean === '' ? path.join(DIST, clean, 'index.html') : path.join(DIST, clean);
+    assert.ok(fs.existsSync(target), `Broken internal link ${ref} in dispatches/${entry.name}/index.html`);
+  }
 }
 
 /* 4. Build with drafts (INCLUDE_DRAFTS=1) and verify noindex + drafts hub */

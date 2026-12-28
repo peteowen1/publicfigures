@@ -22,70 +22,15 @@ const NAV_GROUPS = [
     href: '/dispatches/',
     activeKeys: ['dispatches'],
     items: [
-      { label: 'All Dispatches & Investigations', sub: 'Original Australian data journalism & maps', href: '/dispatches/', dot: 'var(--accent)' },
-      { label: '269M Anaemic Kids, 1.16M Road Deaths & a 129× Psychiatrist Desert', sub: '196 nations: 59% Africa child anaemia · 91 lack car-seat laws · 3.36B <1 psych/100k', href: '/dispatches/global-anaemia-road-safety-mental-health-desert-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Three Silent Policy Blind Spots: Lead Paint, Tobacco Tax & BP', sub: '197 nations: 1.30B no lead law · 6.81B under 75% tax floor · 18.8% BP controlled', href: '/dispatches/global-lead-paint-tobacco-tax-hypertension-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Three Silent Killers: 2.75M Cookstove Deaths, $0.10 ORS & Handwashing', sub: '214 countries: 1.96B polluting stoves · Africa 38% ORS · 1.45B without soap (AMR)', href: '/dispatches/global-cookstove-smoke-wash-ors-sepsis-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Three More Zero-Excuse Killers: 1-Dose HPV, Drowning & Rabies', sub: '200 countries: Africa 54% HPV > Europe 41% · 297k drownings · 94%-invisible rabies', href: '/dispatches/global-hpv-drowning-rabies-preventable-killers-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Three Pennies-a-Life Policy Blind Spots: Hep-B, Morphine & Pesticides', sub: '208 countries: 11% Africa Hep-B birth dose · 1,045× morphine desert · Paraquat bans', href: '/dispatches/global-three-pennies-a-life-policy-blind-spots-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Australia’s A$16.68B Pokies Poverty Tax: 3.1× Heavier in Poorest Councils', sub: '241 NSW/QLD/VIC LGAs × ABS SEIFA × A$5.77M AEC gambling donors & 160 Cabinet mtgs', href: '/dispatches/australia-pokies-poverty-tax-seifa-donors-2026/', dot: 'var(--pillar-spend)' },
-      { label: 'A$6.27B NHMRC Research vs Disease Burden: The 30× Gap', sub: '4,783 grants (2020–Dec 2026) × AIHW 5.8M DALYs · Back pain A$33/DALY · VIC 44.7%', href: '/dispatches/nhmrc-medical-research-vs-disease-burden-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Who Shapes Parliamentary Inquiries? 191 APH Submissions Audited', sub: '10 flagship inquiries · Qwen2.5-7B GPU: 3.8× industry anti-reg & 6.9× self-interest', href: '/dispatches/australia-parliament-inquiries-submissions-gpu-audit-2026/', dot: 'var(--pillar-spend)' },
-      { label: 'Follow the Dollar: 7 Official Registers Joined on 4,267 Corporations', sub: 'ATO FY25 tax × NGER carbon × GrantConnect (ABN) × AEC × Lobbyists × Diaries', href: '/dispatches/australia-follow-the-dollar-corporate-power-dossier-2026/', dot: 'var(--pillar-spend)' },
-      { label: '1.61 MB Offline Malaria AI for Cheap Rural Clinic Phones', sub: '+34.5 pp harsh-field recovery · 1.15s/slide on 1 CPU thread · 97.3–99.2% conformal', href: '/dispatches/rural-clinic-edge-malaria-phone-ai-conformal-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Australia’s Lobbyists & Influence Graph: 501 Firms & 103 Triple-Crown', sub: 'NSW+VIC registers × A$52.5M AEC donors × 1,811 Cabinet meetings (Uber 8, Sportsbet 7)', href: '/dispatches/australia-lobbyists-influence-graph-donors-diaries-2026/', dot: 'var(--pillar-spend)' },
-      { label: '18,077 Federal FOI PDFs Audited: Inside Commonwealth Secrecy', sub: '29 agencies · Qwen2.5-7B GPU audit of s22, s47C deliberative & heavy redactions', href: '/dispatches/australia-18000-federal-foi-pdfs-secrecy-audit-2026/', dot: 'var(--pillar-foi)' },
-      { label: 'A$27.4B Without Competition: GrantConnect × 150 Federal Seats', sub: '147,750 grants (A$59.34B) · 3.1× Q1 pre-election surge · CBD headquarters myth-check', href: '/dispatches/australia-federal-grants-marginal-electorates-2026/', dot: 'var(--pillar-spend)' },
-      { label: 'Spence (95.3), Parkes (94.0), Grey: All 150 Seats Heat Atlas', sub: '30m NASA Landsat 8/9 × DSS Rent Assistance (1.42M) × Party Divide', href: '/dispatches/australia-150-electorates-heat-canopy-welfare-atlas-2026/', dot: 'var(--pillar-environment)' },
-      { label: '691 Global Health RCTs Audited: Cochrane RoB-2 & Shrinkage', sub: 'Full-text PMC XML across 8 domains · Vaccines 27.8% vs WASH 4.4% Low RoB', href: '/dispatches/global-health-rcts-rob2-shrinkage-audit-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'Next US$100M in Zero-Dose Vaccines: 301 African Provinces', sub: 'Live DHS 2025 × UN IGME: +51.1% (+6,789 lives) · 61 vs 1 ≥ 10× bar', href: '/dispatches/global-zero-dose-vaccines-allocation-map-2026/', dot: 'var(--pillar-impact)' },
-      { label: '50.7% "Portfolio Matters" vs 16.9% NSW: All 617 QLD Diaries', sub: '36,535 rows (Qwen2.5-14B) · 196 AEC donors (A$58.9M) · Integrity Min 80.1%', href: '/dispatches/qld-vs-nsw-ministerial-diaries-donors-2026/', dot: 'var(--pillar-spend)' },
-      { label: '−109k Leaving NSW, +96k to QLD: Population Reshuffle (Jun 26)', sub: 'ABS ERP × Visas × 340 SA3s: NOM −47% (286k) · Inner-city churn vs outer boom', href: '/dispatches/australia-migration-population-reshuffle-2026/', dot: 'var(--pillar-housing)' },
-      { label: '50.6% Overseas at Sydney, 42% Completion at UNE (43 Unis)', sub: 'Dept of Ed 2025 × ACNC 2024: A$44.7B rev · 15 deficits · 3.9× regional dropout', href: '/dispatches/australia-universities-international-attrition-pay-2026/', dot: 'var(--pillar-spend)' },
-      { label: '8-Year Coal Mortality Audit: Liddell Closed, Bayswater +30%', sub: '1.01M NPI rows (2018–25) · National −20.4% · 2,306 lives by 2035', href: '/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/', dot: 'var(--pillar-environment)' },
-      { label: 'A$15.54B Childcare Cap Trap: 38.2% Above Cap (Sep Q 2026)', sub: '1.42M kids across 318 SA3s · ACT 83.4% · Eastern Suburbs 100% above cap', href: '/dispatches/australia-childcare-fees-cap-trap-2026/', dot: 'var(--pillar-cost)' },
-      { label: 'Next US$100M in Malaria Aid: 5 km Satellite Map (263 Provinces)', sub: '18 African nations (631k deaths/yr) · +21.4% (+655k QLARs) via 5 km targeting', href: '/dispatches/global-malaria-aid-5km-allocation-map-2026/', dot: 'var(--pillar-impact)' },
-      { label: '2,596 Nursing Homes: Wealth Skew, Pollution & 2.1× Ban Surge', sub: '226k beds · 48% For-Profit in D9 · 11,975 beds near NPI · 288 bans in 2026', href: '/dispatches/australia-aged-care-homes-pollution-bans-2026/', dot: 'var(--pillar-health)' },
-      { label: 'NSW Cabinet Diaries: 6,616 Meetings, 199 Donors & 80% Dodge', sub: '164 PDFs (Qwen2.5-7B) · A$63.4M verified AEC donors · Daley/Catley/Kamper >80%', href: '/dispatches/nsw-ministerial-diaries-donors-2026/', dot: 'var(--pillar-spend)' },
-      { label: '2.62M Failed Calls: Services Australia 4.5× Rebound', sub: 'Q1 26–27 Centrelink congestion (1.33M) · 37× wait divide · 318 offices', href: '/dispatches/services-australia-centrelink-wait-backlog-2026/', dot: 'var(--pillar-spend)' },
-      { label: 'A$35B Private Health: 72.8% Excluded & A$1.74B Gaps', sub: 'APRA Sep 2026 PHI × AIHW waits · A$5.83B 3-yr profit · 2.6× state gap', href: '/dispatches/australia-private-health-insurance-gaps-apra-2026/', dot: 'var(--pillar-health)' },
-      { label: '2.57B Farmed Animals & the Moral-Weight Frontier', sub: '830.6M ABS land vs 1.74B uncounted prawns/fish · w* vs AMF', href: '/dispatches/australia-farmed-animals-moral-weight-qlar-2026/', dot: 'var(--pillar-impact)' },
-      { label: '5.3× Panel Refusal Gap & 88.2% LEC Overturns (NSW)', sub: '2,577 NSW Planning Panels · 544 PDFs ($0.37) · 220 LEC appeals', href: '/dispatches/nsw-planning-panels-lec-appeals-2026/', dot: 'var(--pillar-housing)' },
-      { label: '3.48M in the Climate Uninsurability Cliff (Flood × Fire × Heat)', sub: '37-yr JRC satellite floodplains × MODIS fire × Landsat heat (2,349 SA2s)', href: '/dispatches/australia-floodplain-climate-uninsurability-atlas-2026/', dot: 'var(--pillar-environment)' },
-      { label: '+3.3°C Hotter, 26pp Less Shade: AU Urban Heat Divide', sub: '50 Landsat 8/9 scenes × 1,128 suburbs · 134 Double-Jeopardy EDs', href: '/dispatches/australia-urban-heat-tree-canopy-divide-2026/', dot: 'var(--pillar-environment)' },
-      { label: 'Bushfire Smoke vs Industrial Coal (11-Yr NASA MODIS)', sub: '920/yr coal/smelter deaths vs 78/yr smoke (11.8×) · 2.62M WUI cliff', href: '/dispatches/australia-bushfire-smoke-vs-industrial-pollution-2026/', dot: 'var(--pillar-environment)' },
-      { label: '58 AU Methane Super-Emitters From Space (36.9 Mt GWP20)', sub: '4,798 Carbon Mapper plumes · Leak repair = 11.5×–29× batteries', href: '/dispatches/australia-satellite-methane-super-emitters-2026/', dot: 'var(--pillar-environment)' },
-      { label: 'Ghost Housing Approvals From Space (25,901 NSW Dwellings)', sub: '10m Sentinel-2 DINOv2 audit of 327 approved ≥10-dwelling DAs', href: '/dispatches/nsw-ghost-housing-approvals-satellite-audit-2026/', dot: 'var(--pillar-housing)' },
-      { label: '33% Partisan, 0.4% Aid: 11,048 Federal Hansard Speeches', sub: 'Question Time airtime vs QLAR gap & AEC donor LLM stance audit', href: '/dispatches/australia-parliament-hansard-donors-qlar-2026/', dot: 'var(--pillar-spend)' },
-      { label: '0/50 Clean ANAO Passes · 12,320 FOIs · US$1.66B Aid Grants', sub: 'Open-weights AI audit of ANAO governance & GiveWell evidence risks', href: '/dispatches/australia-anao-audits-foi-givewell-llm-2026/', dot: 'var(--pillar-spend)' },
-      { label: 'A$1.33T Default Super: 80% Trail a Simple Index (APRA Aug 26)', sub: 'All 50 MySuper funds · A$11.16B/yr fees · 3.53M negative-margin accts', href: '/dispatches/australia-mysuper-fees-performance-apra-2026/', dot: 'var(--pillar-cost)' },
-      { label: 'A$4.84B Home Battery Boom: 3.5× Homeowner vs Renter Gap', sub: 'CER Oct 2026 (583k batteries) × ABS SEIFA IER & ATO incomes', href: '/dispatches/australia-solar-battery-rebate-divide-2026/', dot: 'var(--pillar-cost)' },
-      { label: '28.8× Their Carbon, 3.5% Basic Health: Australia × Pacific', sub: 'DFAT A$2.17B Pacific aid × GCP carbon & Day-1 cyclone trigger', href: '/dispatches/australia-pacific-climate-cyclone-aid-2026/', dot: 'var(--pillar-impact)' },
-      { label: 'The Australian Do-Good Playbook (10 High-Leverage Wins)', sub: 'Synthesising all 28 dispatches: +1.4M–5M global QLARs & top AU reforms', href: '/dispatches/australian-do-good-playbook-qlar-2026/', dot: 'var(--pillar-impact)' },
-      { label: '41% of Big-Corporate Carbon Pays A$0 Tax (NGER FY25)', sub: 'Exact ABN join: 398 firms (294.6 Mt = 1.05B low-income ppl) × ATO', href: '/dispatches/australia-corporate-carbon-tax-global-footprint-2025/', dot: 'var(--pillar-environment)' },
-      { label: '52,874 Years of Life Lost: Australian Road Trauma (Oct 2026)', sub: 'BITRE 1,306 deaths · 64% regional · Sweden rate saves 454 lives/yr', href: '/dispatches/australia-road-trauma-vision-zero-2026/', dot: 'var(--pillar-health)' },
-      { label: 'Australia in Global Perspective (29 Countries, 11 Metrics)', sub: 'Beats US on health (−43% cost) · 10th/11 on aid (0.18%) · 58× PNG gap', href: '/dispatches/australia-in-global-perspective-world-bank/', dot: 'var(--pillar-impact)' },
-      { label: '141k Family Violence Reports × Poverty (Jun 2026)', sub: 'NSW BOCSAR (38.8k) & VIC CSA (102.7k) × SEIFA (ρ = −0.81)', href: '/dispatches/australia-family-violence-disadvantage-2026/', dot: 'var(--pillar-crosslinks)' },
-      { label: '1.44M on Rent Assistance & 926k JobSeeker (Sep 2026)', sub: 'DSS hardship × VIC pokies (ρ = +0.53) & 150 federal seats', href: '/dispatches/dss-welfare-rent-assistance-pokies-sep2026/', dot: 'var(--pillar-cost)' },
-      { label: 'Australia’s 5-Pillar Well-Being Inequality Atlas', sub: 'ABS SEIFA 2021 × bonds (2×), pokies (3×), NDIS & Medicare', href: '/dispatches/australia-wellbeing-inequality-atlas-seifa/', dot: 'var(--pillar-crosslinks)' },
-      { label: '15,484 Collapsed Builders Since 2021 (ASIC Dec 2026)', sub: '1 in 4 corporate failures is construction vs 31.6k/yr housing gap', href: '/dispatches/asic-construction-insolvencies-housing/', dot: 'var(--pillar-housing)' },
-      { label: '245,612 Australian Schoolchildren Near Polluters (2026)', sub: 'All 9,784 schools × NPI emitters (5.6× ICSEA gap & 79% public equity load)', href: '/dispatches/australia-schools-pollution-segregation-2026/', dot: 'var(--pillar-environment)' },
-      { label: 'Australia’s A$14.17B PBS Drug Bill (334M Scripts)', sub: '86 ultra-high-cost drugs take 25% · +27.8% ADHD surge · Dupilumab A$511M', href: '/dispatches/pbs-drug-spending-qlar-fy26/', dot: 'var(--pillar-health)' },
-      { label: 'Two-Speed Australia: 409 Councils Cross-Joined', sub: '10 regional Double Access Deserts & 36 outer-suburban growth belts', href: '/dispatches/council-squeeze-two-speed-australia/', dot: 'var(--pillar-crosslinks)' },
-      { label: 'A$175.1M in Federal MP & Senator Expenses (IPEA)', sub: '155,967 FY 2025–26 claims, A$36.2M printing & 6 former PMs', href: '/dispatches/federal-mp-expenses-ipea-fy26/', dot: 'var(--pillar-spend)' },
-      { label: 'A$8.62M/Day: Victoria’s A$3.15B Pokies Map', sub: '483 pubs & clubs · Hotels +68%/EGM · Brimbank 14× Bayside', href: '/dispatches/victoria-pokies-losses-venues/', dot: 'var(--pillar-cost)' },
-      { label: 'The A$68.9B NDIS Ledger & 29pp Thin-Market Gap', sub: '792,304 participants, 40.6% under 15 & Darwin Remote 53% util', href: '/dispatches/ndis-plan-budgets-thin-markets/', dot: 'var(--pillar-health)' },
-      { label: 'Inside Australia’s A$5.03B Foreign Aid Budget (IATI)', sub: 'DFAT admin (A$311.5M) exceeds all basic health, vaccines & malaria', href: '/dispatches/dfat-aid-projects-iati-audit/', dot: 'var(--pillar-impact)' },
-      { label: 'The Accountability Triangle (Donors × Tax × FOI)', sub: 'A$5.98B donor-contracts, A$0-tax suppliers & 69.5% Defence FOI refusal', href: '/dispatches/accountability-triangle-donors-contracts-tax/', dot: 'var(--pillar-spend)' },
-      { label: 'One Year of Universal GP Bulk Billing (506 LGAs)', sub: '+9M visits, +A$1.41B incentives (A$157/visit) & 49pp gap', href: '/dispatches/medicare-bulk-billing-one-year/', dot: 'var(--pillar-health)' },
-      { label: '42,564 NSW Schoolchildren Near Polluters', sub: '2,210 public schools × NPI emitters (4.5× ICSEA gap)', href: '/dispatches/nsw-schools-industrial-pollution/', dot: 'var(--pillar-environment)' },
-      { label: 'The A$3.68B Charity Tax Subsidy (ATO 2023–24)', sub: 'Top 6% capture 52% of rebates · 147 charities take A$1.82B franking', href: '/dispatches/australia-charity-tax-subsidy/', dot: 'var(--pillar-impact)' },
-      { label: 'Where Australia’s A$14.2B in Charity Donations Go', sub: '54,233 ACNC charities, A$330B assets & 0.06% to EA/AMF', href: '/dispatches/australia-charity-giving-acnc/', dot: 'var(--pillar-impact)' },
-      { label: 'A$55k vs A$135: Australian Aid vs Health (QLAR)', sub: 'Measuring A$203.5B health & A$5.21B aid on one yardstick', href: '/dispatches/australia-aid-vs-health-qlar/', dot: 'var(--pillar-impact)' },
-      { label: "Australia's Hidden Industrial Death Toll", sub: '~920 premature deaths/yr & 2025–2040 coal closures', href: '/dispatches/industrial-pollution-deaths/', dot: 'var(--pillar-environment)' },
-      { label: 'The Bond Divide: NSW Rents & Bond Claims', sub: '+50% 5-yr rent surge & 11× postcode bond-loss gap', href: '/dispatches/nsw-rent-surge-bond-claims/', dot: 'var(--pillar-housing)' },
-      { label: '68 Public Hospitals Near Polluters', sub: 'Hospitals × NPI emissions × ATO corporate tax', href: '/dispatches/hospitals-pollution-corridors/', dot: 'var(--pillar-crosslinks)' },
-      { label: 'NSW Housing Boom × Broken EDs', sub: '13-LHD dwelling pipeline vs 31–37% ED throughput', href: '/dispatches/nsw-housing-hospital-crunch/', dot: 'var(--pillar-health)' },
+      { label: 'All 63 Dispatches & Investigations', sub: 'Full archive of original Australian & global data journalism', href: '/dispatches/', dot: 'var(--accent)' },
+      { label: 'Follow the Dollar: 4,267 Corporations Joined', sub: 'ATO FY25 tax × NGER carbon × GrantConnect × AEC × Lobbyists', href: '/dispatches/australia-follow-the-dollar-corporate-power-dossier-2026/', dot: 'var(--pillar-spend)' },
+      { label: 'Australia’s A$16.68B Pokies Poverty Tax', sub: '241 NSW/QLD/VIC LGAs × ABS SEIFA × A$5.77M gambling donors', href: '/dispatches/australia-pokies-poverty-tax-seifa-donors-2026/', dot: 'var(--pillar-spend)' },
+      { label: 'A$6.27B NHMRC Research vs Disease Burden', sub: '4,783 grants (2020–26) × AIHW 5.8M DALYs · Back pain A$33/DALY', href: '/dispatches/nhmrc-medical-research-vs-disease-burden-2026/', dot: 'var(--pillar-impact)' },
+      { label: '269M Anaemic Kids, Road Deaths & Psychiatrist Desert', sub: '196 nations: global child anaemia, car-seat laws & mental health', href: '/dispatches/global-anaemia-road-safety-mental-health-desert-2026/', dot: 'var(--pillar-impact)' },
+      { label: '18,077 Federal FOI PDFs Audited: Inside Secrecy', sub: '29 agencies · s22, s47C deliberative & heavy redaction audit', href: '/dispatches/australia-18000-federal-foi-pdfs-secrecy-audit-2026/', dot: 'var(--pillar-foi)' },
+      { label: '8-Year Coal Mortality Audit (2018–2025)', sub: '1.01M NPI rows · Liddell closed, Bayswater +30% · 2,306 lives', href: '/dispatches/australia-coal-pollution-mortality-trajectory-2018-2025/', dot: 'var(--pillar-environment)' },
+      { label: 'A$4.84B Home Battery Boom: 3.5× Renter Divide', sub: 'CER Oct 2026 (583k batteries) × ABS SEIFA IER & ATO incomes', href: '/dispatches/australia-solar-battery-rebate-divide-2026/', dot: 'var(--pillar-cost)' },
+      { label: 'All 150 Federal Electorates Atlas', sub: 'Heat, canopy, welfare, grants & sitting MPs across 150 seats', href: '/electorates/', dot: 'var(--pillar-crosslinks)' },
     ],
   },
   {
@@ -7461,9 +7406,80 @@ function buildDispatches() {
     items.push({ slug, meta, body });
   }
 
-  // Render individual dispatch essay pages
-  for (const d of items) {
+  // Semantic topic clustering (TF-IDF cosine + same-desk affinity) so each dispatch links
+  // tightly up to its parent Desk and to its 6 closest sibling dispatches instead of dumping all 62.
+  const DESK_BY_THEME = {
+    'theme-spend': { href: '/spend/', label: 'Explore Spending & Donors Desk' },
+    'theme-impact': { href: '/impact/', label: 'Explore Global & AU Impact Desk' },
+    'theme-environment': { href: '/environment/', label: 'Explore Industrial Pollution Desk' },
+    'theme-housing': { href: '/housing/', label: 'Explore Housing & Approvals Desk' },
+    'theme-health': { href: '/health/', label: 'Explore Public Health Desk' },
+    'theme-cost': { href: '/cost/', label: 'Explore Cost of Living Desk' },
+    'theme-foi': { href: '/foi/', label: 'Explore FOI & Audits Desk' },
+    'theme-crosslinks': { href: '/crosslinks/', label: 'Explore Cross-Dataset Investigations' },
+  };
+  const resolveDispatchDesk = (d) => {
     const m = d.meta;
+    if (m.cta_href) return { href: m.cta_href, label: m.cta_label || 'Explore Live Desk Data' };
+    if (m.desk_href) return { href: m.desk_href, label: m.desk ? `Explore ${m.desk} Desk` : 'Explore Live Desk Data' };
+    if (/electorate|wellbeing|seifa/i.test(d.slug)) return { href: '/electorates/', label: 'Explore All 150 Federal Electorates' };
+    if (/council-squeeze/i.test(d.slug)) return { href: '/local/', label: 'Look Up Your Local Council' };
+    if (/follow-the-dollar|corporate-power/i.test(d.slug)) return { href: '/spend/', label: 'Explore Federal Spending & Donors Desk' };
+    if (/school.*pollution/i.test(d.slug)) return { href: '/environment/', label: 'Explore Industrial Pollution Desk' };
+    return DESK_BY_THEME[m.theme] || { href: '/crosslinks/', label: 'Explore Cross-Dataset Investigations' };
+  };
+
+  const STOP = new Set([
+    'the', 'and', 'for', 'that', 'with', 'this', 'from', 'are', 'was', 'were', 'have', 'has', 'not',
+    'but', 'you', 'your', 'our', 'out', 'all', 'can', 'into', 'more', 'than', 'its', 'their', 'they',
+    'been', 'will', 'about', 'over', 'under', 'what', 'when', 'where', 'which', 'who', 'how', 'why',
+    'per', 'one', 'two', 'new', 'data', 'australia', 'australian', 'public', 'figures', 'dispatch',
+    '2024', '2025', '2026', '2027',
+  ]);
+  const tokenizeDispatch = (d) => {
+    const text = `${d.meta.title || ''} ${d.meta.title || ''} ${d.meta.subtitle || ''} ${d.meta.kicker || ''} ${d.body.slice(0, 3500)}`.toLowerCase();
+    const counts = new Map();
+    for (const w of text.match(/[a-z]{3,}/g) || []) {
+      if (STOP.has(w)) continue;
+      counts.set(w, (counts.get(w) || 0) + 1);
+    }
+    return counts;
+  };
+  const docFreq = new Map();
+  const tokMaps = items.map((d) => {
+    const c = tokenizeDispatch(d);
+    for (const w of c.keys()) docFreq.set(w, (docFreq.get(w) || 0) + 1);
+    return c;
+  });
+  const tfidfVecs = tokMaps.map((c) => {
+    const v = new Map();
+    let normSq = 0;
+    for (const [w, cnt] of c.entries()) {
+      const df = docFreq.get(w) || 1;
+      if (df > items.length * 0.6) continue;
+      const val = (1 + Math.log(cnt)) * Math.log((items.length + 1) / (df + 1));
+      v.set(w, val);
+      normSq += val * val;
+    }
+    return { v, norm: Math.sqrt(normSq) || 1 };
+  });
+  const cosineSim = (i, j) => {
+    const a = tfidfVecs[i];
+    const b = tfidfVecs[j];
+    let dot = 0;
+    for (const [w, av] of a.v.entries()) {
+      const bv = b.v.get(w);
+      if (bv) dot += av * bv;
+    }
+    return dot / (a.norm * b.norm);
+  };
+
+  // Render individual dispatch essay pages
+  for (let i = 0; i < items.length; i++) {
+    const d = items[i];
+    const m = d.meta;
+    const deskCta = resolveDispatchDesk(d);
+    const deskBase = deskCta.href.split('#')[0];
     const kpis = [1, 2, 3, 4]
       .filter((n) => m[`kpi${n}_k`] && m[`kpi${n}_v`])
       .map(
@@ -7475,10 +7491,18 @@ function buildDispatches() {
       )
       .join('');
 
-    const others = items
-      .filter((x) => x.slug !== d.slug)
+    const related = items
+      .map((x, j) => {
+        if (j === i) return null;
+        const xDeskBase = resolveDispatchDesk(x).href.split('#')[0];
+        const score = cosineSim(i, j) + (xDeskBase === deskBase ? 0.12 : 0) + (x.meta.theme && x.meta.theme === m.theme ? 0.05 : 0);
+        return { x, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
       .map(
-        (x) => `<a class="index-entry" href="/dispatches/${escHtml(x.slug)}/">
+        ({ x }) => `<a class="index-entry" href="/dispatches/${escHtml(x.slug)}/">
           <div class="index-meta"><span>${escHtml(x.meta.kicker || 'Dispatch')}</span><span>${escHtml(x.meta.read_time || '')}</span></div>
           <span class="index-title">${escHtml(x.meta.title)}</span>
           <p class="index-dek">${escHtml(x.meta.subtitle || '')}</p>
@@ -7501,8 +7525,8 @@ function buildDispatches() {
             <div class="ql-wip-foot">
               <span class="ql-wip-sources">Sources: ${escHtml(m.sources || 'Australian public records')}</span>
               <div class="ql-wip-actions">
-                ${m.cta_href ? `<a class="ql-wip-btn" href="${escHtml(m.cta_href)}">${escHtml(m.cta_label || 'Explore Live Data')} &rarr;</a>` : ''}
-                <a class="ql-wip-btn ql-wip-btn-ghost" href="/dispatches/">All Dispatches</a>
+                <a class="ql-wip-btn" href="${escHtml(deskCta.href)}">${escHtml(deskCta.label)} &rarr;</a>
+                <a class="ql-wip-btn ql-wip-btn-ghost" href="/dispatches/">All ${items.length} Dispatches</a>
               </div>
             </div>
           </div>
@@ -7520,15 +7544,15 @@ function buildDispatches() {
               <div class="finding-k">Inspect the Underlying Primary Data</div>
               <p style="margin:0.25rem 0 0;color:var(--ink-soft);">Every table, map, and statistic in this dispatch updates automatically from primary government feeds on Public Figures.</p>
             </div>
-            ${m.cta_href ? `<a class="ql-wip-btn" href="${escHtml(m.cta_href)}">${escHtml(m.cta_label || 'Open Interactive Desk')} &rarr;</a>` : ''}
+            <a class="ql-wip-btn" href="${escHtml(deskCta.href)}">${escHtml(deskCta.label)} &rarr;</a>
           </aside>
 
-          <section class="dispatch-more" aria-label="More Public Figures Dispatches">
+          <section class="dispatch-more" aria-label="Related Public Figures Dispatches">
             <div class="section-rule-head" style="margin-top:2rem;">
-              <h2>More Public Figures Dispatches</h2>
-              <a href="/dispatches/" style="color:var(--ink);font-weight:600;text-decoration:none;">View all &rarr;</a>
+              <h2>Related Public Figures Dispatches</h2>
+              <a href="/dispatches/" style="color:var(--ink);font-weight:600;text-decoration:none;">View all ${items.length} &rarr;</a>
             </div>
-            <div class="dispatch-more-grid">${others}</div>
+            <div class="dispatch-more-grid">${related}</div>
           </section>
         </article>
       </div>`;
