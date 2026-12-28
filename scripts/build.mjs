@@ -9850,8 +9850,8 @@ const PAGES = [
   {
     out: 'local/index.html',
     canonicalPath: '/local/',
-    title: 'My Local Record — Interactive Australia Council Well-Being Map & Lookup',
-    description: 'Interactive map and instant 12-register report card for 519 Australian councils: ABS SEIFA, nearest public hospital ED wait, GP bulk billing, NDIS, DSS Rent Assistance & JobSeeker, BITRE road trauma, NSW/VIC family violence, CER solar & batteries, exposed schools, federal MP expenses, VIC pokies, and NSW DA waits.',
+    title: 'Australian Council Checker & Postcode Finder — My Local Record (519 Councils)',
+    description: 'Free Australian council finder and instant 12-register report card for 519 councils: ABS SEIFA, nearest public hospital ED wait, GP bulk billing, NDIS, DSS Rent Assistance & JobSeeker, BITRE road trauma, NSW/VIC family violence, CER solar & batteries, exposed schools, federal MP expenses, VIC pokies, and NSW DA waits.',
     navKey: 'local',
     body: LOCAL_BODY,
     script: 'desk-local.js',
