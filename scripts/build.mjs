@@ -8,7 +8,7 @@ const DIST = path.join(ROOT, 'dist');
 const DRAFTS_DIR = path.join(ROOT, 'content', 'drafts');
 const DISPATCHES_DIR = path.join(ROOT, 'content', 'dispatches');
 const SITE_URL = (process.env.PUBLICFIGURES_SITE_URL || process.env.OPENRECORD_SITE_URL || 'https://publicfigures.com.au').replace(/\/+$/, '');
-const ASSET_V = '80';
+const ASSET_V = '81';
 
 const INCLUDE_DRAFTS =
   process.argv.includes('--drafts') ||
@@ -192,6 +192,84 @@ ${rows}
         </div>
       </section>`;
 }
+
+function renderResearchBar({ repo, summary, python, duckdb, links = [] }) {
+  const hfUrl = `https://huggingface.co/datasets/${repo}`;
+  const extraLinks = links
+    .map((l) => `<a href="${escHtml(l.href)}" target="_blank" rel="noopener">${escHtml(l.label)} ↗</a>`)
+    .join('');
+  return `
+      <details class="research-bar">
+        <summary class="research-bar-summary">
+          <span class="research-bar-meta">
+            <span class="research-bar-kicker">Bulk Parquet</span>
+            <span class="research-bar-desc">${escHtml(summary)}</span>
+          </span>
+          <span class="research-bar-actions">
+            <a href="${escHtml(hfUrl)}" target="_blank" rel="noopener">Hugging Face ↗</a>
+            <span class="research-bar-toggle">Python / DuckDB</span>
+          </span>
+        </summary>
+        <div class="research-bar-body">
+          <div class="research-bar-toolbar">
+            <div class="research-bar-tabs" role="tablist" aria-label="Query language">
+              <button type="button" class="research-bar-tab" role="tab" aria-selected="true" data-rb-lang="python">Python (Pandas)</button>
+              <button type="button" class="research-bar-tab" role="tab" aria-selected="false" data-rb-lang="duckdb">DuckDB SQL</button>
+            </div>
+            <button type="button" class="research-bar-copy" data-rb-copy>Copy snippet</button>
+          </div>
+          <pre class="research-bar-code" data-rb-panel="python"><code>${escHtml(python)}</code></pre>
+          <pre class="research-bar-code" data-rb-panel="duckdb" hidden><code>${escHtml(duckdb)}</code></pre>
+          <div class="research-bar-links">
+            <span>CC BY 4.0</span>
+            <a href="${escHtml(hfUrl)}" target="_blank" rel="noopener">Dataset Card &amp; Viewer ↗</a>
+            ${extraLinks}
+          </div>
+        </div>
+      </details>`;
+}
+
+const FOI_RESEARCH_BAR = renderResearchBar({
+  repo: 'peteowen1/foicommons-au',
+  summary: '254,888 verified FOI facts, 146,336 tables, OAIC 43-year scorecard & ANAO audits',
+  python: `import pandas as pd\nfacts = pd.read_parquet("hf://datasets/peteowen1/foicommons-au/data/verified_facts.parquet")\noaic = pd.read_parquet("hf://datasets/peteowen1/foicommons-au/data/oaic_scorecard.parquet")`,
+  duckdb: `SELECT agency, COUNT(*) AS n_tables, SUM(n_rows) AS total_rows\nFROM 'hf://datasets/peteowen1/foicommons-au/data/tables.parquet'\nWHERE trust_tier = 'verified'\nGROUP BY 1 ORDER BY 2 DESC LIMIT 15;`,
+  links: [
+    { label: 'Direct Parquet (R2)', href: 'https://data.inthegame.blog/foicommons/verified_facts.parquet' },
+    { label: 'Submit correction PR', href: 'https://github.com/peteowen1/foicommons/tree/dev/corrections' },
+  ],
+});
+
+const SPEND_RESEARCH_BAR = renderResearchBar({
+  repo: 'peteowen1/publicfigures-au',
+  summary: 'AusTender overruns, AEC donors, GrantConnect awards, lobbyists, Cabinet diaries & IPEA expenses',
+  python: `import pandas as pd\nblowouts = pd.read_parquet("hf://datasets/peteowen1/publicfigures-au/data/austender_blowouts.parquet")\ndiaries = pd.read_parquet("hf://datasets/peteowen1/publicfigures-au/data/ministerial_diaries_orgs.parquet")`,
+  duckdb: `SELECT supplier, agency, original_aud, final_aud, overrun_aud\nFROM 'hf://datasets/peteowen1/publicfigures-au/data/austender_blowouts.parquet'\nORDER BY overrun_aud DESC LIMIT 20;`,
+  links: [
+    { label: 'Lobbyists Parquet', href: 'https://huggingface.co/datasets/peteowen1/publicfigures-au/tree/main/data' },
+  ],
+});
+
+const COMPANIES_RESEARCH_BAR = renderResearchBar({
+  repo: 'peteowen1/publicfigures-au',
+  summary: '7-register corporate power join (ATO FY25 tax, NGER carbon, grants, AusTender, AEC, lobbyists, diaries)',
+  python: `import pandas as pd\ncorps = pd.read_parquet("hf://datasets/peteowen1/publicfigures-au/data/corporate_power_dossier.parquet")\nzero_tax = corps[(corps["zero_tax"]) & ((corps["grants_m"] > 0) | (corps["austender_m"] > 0))]`,
+  duckdb: `SELECT name, abn, income_b, tax_m, grants_m, austender_m, aec_aud, registers_n\nFROM 'hf://datasets/peteowen1/publicfigures-au/data/corporate_power_dossier.parquet'\nWHERE zero_tax = true AND (grants_m > 0 OR austender_m > 0)\nORDER BY (grants_m + austender_m) DESC LIMIT 20;`,
+});
+
+const LOCAL_RESEARCH_BAR = renderResearchBar({
+  repo: 'peteowen1/publicfigures-au',
+  summary: '519 Australian councils merged across 12 official registers (SEIFA, hospitals, bulk billing, NDIS, DSS, solar)',
+  python: `import pandas as pd\ncouncils = pd.read_parquet("hf://datasets/peteowen1/publicfigures-au/data/local_record_councils.parquet")\ncouncils.sort_values("cra_pct", ascending=False).head(20)`,
+  duckdb: `SELECT lga, state, decile, cra_pct, bb AS bulk_billing_pct, ndis_u\nFROM 'hf://datasets/peteowen1/publicfigures-au/data/local_record_councils.parquet'\nWHERE decile <= 2 ORDER BY cra_pct DESC LIMIT 20;`,
+});
+
+const ELECTORATES_RESEARCH_BAR = renderResearchBar({
+  repo: 'peteowen1/publicfigures-au',
+  summary: 'All 150 federal electorates joined across AEC 2025 margins, GrantConnect grants, IPEA expenses, Landsat heat & DSS',
+  python: `import pandas as pd\nseats = pd.read_parquet("hf://datasets/peteowen1/publicfigures-au/data/federal_electorates.parquet")\nseats[seats["margin_pct"] < 4].sort_values("grants_local_disc_m", ascending=False)`,
+  duckdb: `SELECT electorate, state, party_group, margin_pct, grants_local_disc_m, summer_lst_c\nFROM 'hf://datasets/peteowen1/publicfigures-au/data/federal_electorates.parquet'\nWHERE margin_pct < 4 ORDER BY grants_local_disc_m DESC LIMIT 20;`,
+});
 
 const HOME_FAQS = [
   {
@@ -948,12 +1026,12 @@ const FOI_BODY = `
         </div>
         <div class="ql-wip-plate">
           <h1>Freedom of Information &amp; Audit Desk</h1>
-          <p class="ql-wip-byline"><strong>Desk 01 · Commonwealth Transparency</strong> &nbsp;·&nbsp; 228 Agencies &nbsp;·&nbsp; 5,723 Verified FOI Tables</p>
+          <p class="ql-wip-byline"><strong>Desk 01 · Commonwealth Transparency</strong> &nbsp;·&nbsp; 228 Agencies &nbsp;·&nbsp; 8,369 Listed FOI Datasets (7,425 Check-Passed)</p>
           <hr class="ql-wip-rule">
-          <p class="ql-wip-dek">Official OAIC agency secrecy metrics, 5,723 verified statistical tables extracted from Commonwealth FOI disclosure logs, and recent ANAO performance audits.</p>
+          <p class="ql-wip-dek">Official OAIC agency secrecy metrics, 254,888 verified statistical facts extracted from Commonwealth FOI disclosure logs, and recent ANAO performance audits.</p>
           <hr class="ql-wip-rule">
           <div class="ql-wip-foot">
-            <span class="ql-wip-sources">Sources: OAIC · ANAO · 40 Agency Logs &nbsp;·&nbsp; Snapshot: <span id="foi-updated">Loading…</span></span>
+            <span class="ql-wip-sources">Sources: OAIC · ANAO · 41 Agency Logs &nbsp;·&nbsp; Snapshot: <span id="foi-updated">Loading…</span></span>
             <div class="ql-wip-actions">
               <a class="ql-wip-btn" href="#foi-tabs">Explore Scorecard &amp; CSVs &darr;</a>
             </div>
@@ -996,9 +1074,11 @@ const FOI_BODY = `
         </div>
       </section>
 
+      ${FOI_RESEARCH_BAR}
+
       <div class="desk-tabs" id="foi-tabs" role="tablist" aria-label="FOI Desk views">
         <button class="desk-tab" role="tab" aria-selected="true" aria-controls="panel-scorecard" data-tab="scorecard">1. OAIC Secrecy Scorecard</button>
-        <button class="desk-tab" role="tab" aria-selected="false" aria-controls="panel-datasets" data-tab="datasets">2. Verified FOI Datasets (5,723)</button>
+        <button class="desk-tab" role="tab" aria-selected="false" aria-controls="panel-datasets" data-tab="datasets">2. Verified FOI Datasets (8,369)</button>
         <button class="desk-tab" role="tab" aria-selected="false" aria-controls="panel-anao" data-tab="anao">3. ANAO Performance Audits</button>
         <button class="desk-tab" role="tab" aria-selected="false" aria-controls="panel-foi-pdfs" data-tab="foi-pdfs">4. 18k Federal FOI PDF Audit (GPU)</button>
       </div>
@@ -1585,6 +1665,8 @@ const SPEND_BODY = `
           <div class="finding-item"><div class="finding-k">03 · Consultancy Amendments</div><p class="finding-v" id="spend-find-3">Loading consultancy share…</p></div>
         </div>
       </section>
+
+      ${SPEND_RESEARCH_BAR}
 
       <div class="desk-tabs" id="spend-tabs" role="tablist">
         <button class="desk-tab" role="tab" aria-selected="true" aria-controls="panel-blowouts" data-tab="blowouts">1. Contract Cost Overruns (400)</button>
@@ -3523,6 +3605,13 @@ const ABOUT_BODY = `
           <li><strong>Cross-Dataset Investigations (<code>/crosslinks/</code>):</strong> Ten live cross-agency joins covering NSW housing vs hospital crowding, 68 hospitals &amp; 9,784 ACARA schools near polluters, 5-pillar ABS SEIFA Inequality Atlas, BITRE Road Trauma (through Oct 2026), NSW BOCSAR &amp; VIC CSA Family Violence (Jun 2026), and FOI secrecy vs contract blowouts.</li>
           <li><strong>Global &amp; Australian Impact Ledger (<code>/impact/</code>):</strong> Interactive QLAR cause-prioritisation ledger (43 global &amp; Australian issues), ACNC 2024 register (54,233 charities) &amp; ATO DGR tax subsidies, DFAT FY 2024–25 IATI XML foreign aid audit, 29-country Global Perspective benchmarks, 13-nation Australia × Pacific Climate &amp; Cyclone Trigger audit, and the FY 2025–26 Stage 3 Personal ATO Tax &amp; QLAR Calculator.</li>
           <li><strong>My Local Record (<code>/local/</code>):</strong> Interactive pan-and-zoom map and shareable 12-register report card for 519 Australian councils with side-by-side LGA comparison.</li>
+        </ul>
+
+        <h2>Open data &amp; bulk Parquet mirrors (Hugging Face · CC BY 4.0)</h2>
+        <p>Every core Public Figures register is mirrored as typed Apache Parquet on Hugging Face so journalists, economists, and students can query the full tables in two lines of Python, R, or DuckDB:</p>
+        <ul>
+          <li><strong>Commonwealth FOI Data Commons:</strong> <a href="https://huggingface.co/datasets/peteowen1/foicommons-au" target="_blank" rel="noopener"><code>hf.co/datasets/peteowen1/foicommons-au</code> ↗</a> — <code>254,888</code> verified facts, <code>146,336</code> extracted tables, OAIC 43-year secrecy scorecard, and ANAO audits, plus a full accuracy Dataset Card and non-destructive <a href="https://github.com/peteowen1/foicommons/tree/dev/corrections" target="_blank" rel="noopener">community corrections workflow ↗</a>.</li>
+          <li><strong>Australian Civic Registers Bundle:</strong> <a href="https://huggingface.co/datasets/peteowen1/publicfigures-au" target="_blank" rel="noopener"><code>hf.co/datasets/peteowen1/publicfigures-au</code> ↗</a> — 13 joined registers covering the 7-register Corporate Power Dossier, 519 councils, all 150 federal electorates, AusTender blowouts, AEC donors, lobbyists, NSW/QLD Cabinet diaries, pokies × SEIFA, IPEA MP expenses, and universities.</li>
         </ul>
 
         <h2>Corrections &amp; contact</h2>
@@ -9529,6 +9618,8 @@ const LOCAL_BODY = `
         </div>
       </header>
 
+      ${LOCAL_RESEARCH_BAR}
+
       <div class="figure-block" style="padding:1rem 1.15rem;margin-bottom:1.15rem;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.65rem;">
           <h2 class="figure-title" style="margin:0;">Interactive Australia Well-Being Map (519 Mapped Councils)</h2>
@@ -9623,6 +9714,8 @@ const ELECTORATES_BODY = `
           <div class="stat-sub">DSS Sep 2026 mapped across 150 seats</div>
         </div>
       </section>
+
+      ${ELECTORATES_RESEARCH_BAR}
 
       <div class="figure-block" style="padding:1rem 1.15rem;margin-bottom:1.15rem;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
@@ -9719,6 +9812,8 @@ const COMPANIES_BODY = `
           <div class="stat-sub" id="kpi-co-inf-sub">AEC donors · lobbyists · diaries</div>
         </div>
       </section>
+
+      ${COMPANIES_RESEARCH_BAR}
 
       <div class="figure-block" style="padding:1rem 1.15rem;margin-bottom:1.15rem;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
