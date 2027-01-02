@@ -1,0 +1,24 @@
+name: Sync Public Figures Parquet to Hugging Face
+
+on:
+  schedule:
+    - cron: '0 22 * * 0' # Weekly: Mondays 08:00/09:00 AEST/AEDT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Package R2 registers and publish Parquet to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          uv run --with huggingface_hub --with pyarrow python -P scripts/publish_public_hf.py

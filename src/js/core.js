@@ -129,6 +129,7 @@ export function initChrome() {
 
   initTooltips();
   initAutoSortTables();
+  initResearchBars();
 }
 
 function parseSortableValue(raw) {
@@ -415,6 +416,59 @@ export function bindSortHeaders(tableEl, state, onChange) {
     });
   });
   paint();
+}
+
+export function initResearchBars() {
+  document.querySelectorAll('.research-bar').forEach((bar) => {
+    if (bar.dataset.rbBound) return;
+    bar.dataset.rbBound = '1';
+
+    // Let external links inside <summary> open without toggling the <details> drawer
+    bar.querySelectorAll('.research-bar-summary a').forEach((a) => {
+      a.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    const tabs = Array.from(bar.querySelectorAll('[data-rb-lang]'));
+    const panels = Array.from(bar.querySelectorAll('[data-rb-panel]'));
+    const copyBtn = bar.querySelector('[data-rb-copy]');
+
+    const setLang = (lang) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.rbLang === lang)));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.rbPanel !== lang;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => setLang(tab.dataset.rbLang));
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const active = panels.find((p) => !p.hidden) || panels[0];
+        const text = active?.querySelector('code')?.textContent || '';
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_e) {}
+          ta.remove();
+        }
+        copyBtn.textContent = 'Copied';
+        copyBtn.dataset.copied = 'true';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy snippet';
+          delete copyBtn.dataset.copied;
+        }, 1800);
+      });
+    }
+  });
 }
 
 /* Boot shared masthead controls automatically on every page */
